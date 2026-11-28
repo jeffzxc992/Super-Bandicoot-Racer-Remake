@@ -34,3 +34,19 @@ swift run
 
 > La lógica de emulación (runtime PS4, renderer Vulkan/Metal, shaders, FSR) sigue siendo la del port.
 > Esta app cubre la capa de interfaz y arranque, hecha a medida para tu MacBook Air M1.
+
+## Credits
+
+This project is a custom macOS launcher inspired by and built on top of:
+
+- **[SacredFire](https://github.com/T3CHNOLOG1C/SacredFire)** — native Linux port of CTR Nitro-Fueled.
+- **[CTR-NitroFueled-PC](https://github.com/GetLostIn/CTR-NitroFueled-PC)** — Windows build of SacredFire.
+- **[OCTR](https://github.com/Ryu7w7/OCTR-NitroFueled-PC)** — online fork (RyuNET).
+- **[bbport](https://github.com/deadinside28/bloodborne_pc)** — native PS4 runtime design.
+- **[shadPS4](https://github.com/shadps4-emu/shadPS4)** — PS4 graphics core and shader recompiler.
+- **[Mesa / KosmicKrisp](https://github.com/KhronosGroup/MoltenVK)** — Vulkan on Metal.
+- **[MoltenVK](https://github.com/KhronosGroup/MoltenVK)** — Vulkan on Metal (macOS 15 fallback).
+- **[AMD FidelityFX](https://github.com/GPUOpen-Effects/FidelityFX-FSR)** — FSR 3.1 upscaling.
+- **[LibAtrac9](https://github.com/Thealexbarney/LibAtrac9)** — ATRAC9 audio decoding.
+
+The game itself (*Crash Team Racing Nitro-Fueled*) is © Activision Publishing, Inc. This project does not include any game files; users must provide their own legally obtained dump.
