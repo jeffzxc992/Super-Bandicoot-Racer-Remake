@@ -2,25 +2,25 @@
 
 ![Intro](Sources/ctrmac/Resources/intro.jpg)
 
-App nativo **SwiftUI** para **CTR-Online on Mac** — la versión custom hecha por ti:
+Native **SwiftUI** app for **CTR-Online on Mac** — the custom version made for you:
 
-- **Interfaz propia**: tema oscuro "nitro" (naranja/rojo), estilo cuadrado, botón grande de jugar y tab bar propia (Jugar / Ajustes).
-- **Onboarding por pasos**: Idioma → Juego/Guardados → Menú principal, con transiciones deslizantes. Se puede repetir desde Ajustes.
-- **Selección de carpetas con Finder**: botón "Seleccionar..." para juego y guardados, con opción "Usar por defecto".
-- **Optimizada para hardware modesto**: launcher ligero (SwiftUI + Foundation, sin capas extra), lanza el juego en su propio proceso y no mantiene carga pesada.
+- **Own interface**: dark "nitro" theme (orange/red), square style, big play button, own tab bar (Play / Settings).
+- **Step onboarding**: Language → Game/Saves → Main menu, with sliding transitions. Can be repeated from Settings.
+- **Folder selection with Finder**: "Select..." button for game and saves, with "Use default" option.
+- **Optimized for modest hardware**: lightweight launcher (SwiftUI + Foundation, no extra layers), launches the game in its own process and does not keep heavy load.
 
-## Qué hace
+## What it does
 
-1. Lee/escribe ajustes en `~/Library/Application Support/ctrmac/settings.json`.
-2. Al pulsar **Jugar**, arma el entorno del juego (`BB_*`, `VK_ICD_FILENAMES`, `ROSETTA_ADVERTISE_AVX`, …) igual que el launcher GTK4 del port y arranca `port/bin/CTR-Online` (o `out/gpu-mac/sacredfire`).
+1. Reads/writes settings in `~/Library/Application Support/ctrmac/settings.json`.
+2. When pressing **Play**, it assembles the game environment (`BB_*`, `VK_ICD_FILENAMES`, `ROSETTA_ADVERTISE_AVX`, …) like the GTK4 launcher of the port and starts `port/bin/CTR-Online` (or `out/gpu-mac/sacredfire`).
 
-## Requisitos
+## Requirements
 
-- **Mac con Apple Silicon (M1 o superior)** — incluido el MacBook Air M1 de 8 GB RAM.
-- macOS 15+ recomendado (ejecución); macOS 14+ para compilar la app.
+- **Mac with Apple Silicon (M1 or higher)** — including the 8 GB RAM MacBook Air M1.
+- macOS 15+ recommended (running); macOS 14+ to build the app.
 
-> La lógica de emulación (runtime PS4, renderer Vulkan/Metal, shaders, FSR) sigue siendo la del port.
-> Esta app cubre la capa de interfaz y arranque, hecha a medida para tu MacBook Air M1.
+> The emulation logic (PS4 runtime, Vulkan/Metal renderer, shaders, FSR) is the port's.
+> This app covers the interface and launch layer, custom-made for your MacBook Air M1.
 
 ## Credits
 
