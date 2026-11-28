@@ -1,5 +1,7 @@
 # Super Bandicoot Racer Remake
 
+![Intro](Sources/ctrmac/Resources/intro.jpg)
+
 App nativo **SwiftUI** para **CTR-Online on Mac** — la versión custom hecha por ti:
 
 - **Interfaz propia**: tema oscuro "nitro" (naranja/rojo), estilo cuadrado, botón grande de jugar, pill de estado online y tab bar propia (Jugar / Ajustes).
