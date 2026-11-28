@@ -4,7 +4,7 @@
 
 App nativo **SwiftUI** para **CTR-Online on Mac** — la versión custom hecha por ti:
 
-- **Interfaz propia**: tema oscuro "nitro" (naranja/rojo), estilo cuadrado, botón grande de jugar, pill de estado online y tab bar propia (Jugar / Ajustes).
+- **Interfaz propia**: tema oscuro "nitro" (naranja/rojo), estilo cuadrado, botón grande de jugar y tab bar propia (Jugar / Ajustes).
 - **Onboarding por pasos**: Idioma → Juego/Guardados → Menú principal, con transiciones deslizantes. Se puede repetir desde Ajustes.
 - **Selección de carpetas con Finder**: botón "Seleccionar..." para juego y guardados, con opción "Usar por defecto".
 - **Optimizada para hardware modesto**: launcher ligero (SwiftUI + Foundation, sin capas extra), lanza el juego en su propio proceso y no mantiene carga pesada.
@@ -19,21 +19,6 @@ App nativo **SwiftUI** para **CTR-Online on Mac** — la versión custom hecha p
 - macOS 14+ (compilación), **15+ recomendado** para ejecutar el juego (Rosetta + AVX).
 - El ejecutable del port (`CTR-Online on Mac.app/Contents/Resources/port/bin/CTR-Online`).
 
-## Build
-
-```sh
-cd "Super Bandicoot Racer Remake"
-swift build
-swift run
-```
-
-## Ajustes disponibles
-
-- Online (RyuNET): activar / apodo (`BB_ONLINE`, `BB_ONLINE_NAME`).
-- Partida: carpeta del juego (`BB_GAME_DIR`), carpeta de saves (`BB_USER_DIR`), idioma.
-- Presentación y render: pantalla completa, presentación (Mailbox/FIFO), frame stats, save log, MangoHud, validación Vulkan, borrado de shader cache.
-- GPU (Mac): driver automático / KosmicKrisp / MoltenVK, GPU preferida, retención MoltenVK.
-
 > La lógica de emulación (runtime PS4, renderer Vulkan/Metal, shaders, FSR) sigue siendo la del port.
 > Esta app cubre la capa de interfaz y arranque, hecha a medida para tu MacBook Air M1.
 
@@ -43,7 +28,7 @@ This project is a custom macOS launcher inspired by and built on top of:
 
 - **[SacredFire](https://github.com/T3CHNOLOG1C/SacredFire)** — native Linux port of CTR Nitro-Fueled.
 - **[CTR-NitroFueled-PC](https://github.com/GetLostIn/CTR-NitroFueled-PC)** — Windows build of SacredFire.
-- **[OCTR](https://github.com/Ryu7w7/OCTR-NitroFueled-PC)** — online fork (RyuNET).
+- **[OCTR](https://github.com/Ryu7w7/OCTR-NitroFueled-PC)** — the fork this project is based on.
 - **[bbport](https://github.com/deadinside28/bloodborne_pc)** — native PS4 runtime design.
 - **[shadPS4](https://github.com/shadps4-emu/shadPS4)** — PS4 graphics core and shader recompiler.
 - **[Mesa / KosmicKrisp](https://github.com/KhronosGroup/MoltenVK)** — Vulkan on Metal.
