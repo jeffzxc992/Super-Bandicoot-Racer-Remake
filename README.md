@@ -16,8 +16,8 @@ App nativo **SwiftUI** para **CTR-Online on Mac** — la versión custom hecha p
 
 ## Requisitos
 
-- macOS 14+ (compilación), **15+ recomendado** para ejecutar el juego (Rosetta + AVX).
-- El ejecutable del port (`CTR-Online on Mac.app/Contents/Resources/port/bin/CTR-Online`).
+- **Mac con Apple Silicon (M1 o superior)** — incluido el MacBook Air M1 de 8 GB RAM.
+- macOS 15+ recomendado (ejecución); macOS 14+ para compilar la app.
 
 > La lógica de emulación (runtime PS4, renderer Vulkan/Metal, shaders, FSR) sigue siendo la del port.
 > Esta app cubre la capa de interfaz y arranque, hecha a medida para tu MacBook Air M1.
