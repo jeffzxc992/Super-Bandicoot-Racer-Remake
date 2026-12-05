@@ -7,6 +7,8 @@ struct PlayView: View {
 
     @State private var logoImage: NSImage? = nil
     @State private var breathe = false
+    @State private var shaderProgress: Double? = nil
+    @State private var shaderPhase: String = "Cargando shaders…"
 
     var body: some View {
         VStack(spacing: 16) {
@@ -79,8 +81,14 @@ struct PlayView: View {
             // Estado
             HStack(spacing: 8) {
                 if launcher.status == .starting {
-                    ProgressView()
-                        .controlSize(.small)
+                    // Barra de carga de shaders durante el arranque
+                    VStack(spacing: 6) {
+                        ProgressView(value: shaderProgress ?? 0, total: 1.0)
+                            .controlSize(.small)
+                        Text(shaderPhase)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
                 }
                 Text(statusText)
                     .font(.subheadline.weight(.medium))
@@ -111,6 +119,14 @@ struct PlayView: View {
         }
         .padding(20)
         .navigationTitle("Super Bandicoot Racer Remake")
+        .task(id: launcher.status) {
+            // Barra de carga de shaders mientras el juego arranca (fase de compilación)
+            while launcher.status == .starting {
+                shaderProgress = computeShaderProgress()
+                shaderPhase = computeShaderPhase()
+                try? await Task.sleep(for: .seconds(2))
+            }
+        }
         .onAppear {
             loadLogo()
             withAnimation(.easeInOut(duration: 1.5).repeatForever(autoreverses: true)) {
@@ -133,6 +149,49 @@ struct PlayView: View {
         let sec = seconds % 60
         if h > 0 { return String(format: "%d:%02d:%02d", h, m, sec) }
         return String(format: "%02d:%02d", m, sec)
+    }
+
+    private func computeShaderProgress() -> Double? {
+        let url = shaderLogURL
+        guard let txt = try? String(contentsOf: url, encoding: .utf8) else { return nil }
+        let lines = txt.split(separator: "\n").map(String.init)
+        var loaded: Double? = nil
+        var building = false
+        for l in lines {
+            let t = l.trimmingCharacters(in: .whitespaces)
+            if t.hasPrefix("Shaders:") {
+                building = true
+                if let v = t.range(of: #"(\d+) pipelines? loaded"#) {
+                    if let n = Int(String(t[v])) { loaded = Double(n) }
+                }
+            }
+        }
+        if building { return loaded.map { min(max($0 / 3000.0, 0), 1) } ?? 0.85 }
+        return nil
+    }
+
+    private func computeShaderPhase() -> String {
+        let url = shaderLogURL
+        guard let txt = try? String(contentsOf: url, encoding: .utf8) else { return "Cargando shaders…" }
+        let lines = txt.split(separator: "\n").map(String.init)
+        for l in lines {
+            let t = l.trimmingCharacters(in: .whitespaces)
+            if t.hasPrefix("Shaders:") {
+                return "Compilando shaders…"
+            }
+        }
+        return "Cargando shaders…"
+    }
+
+    private var shaderLogURL: URL {
+        let fm = FileManager.default
+        let base: URL = !settings.userDir.isEmpty
+            ? URL(fileURLWithPath: settings.userDir)
+            : fm.homeDirectoryForCurrentUser
+                .appendingPathComponent("Library")
+                .appendingPathComponent("Application Support")
+                .appendingPathComponent("ctrmac")
+        return base.appendingPathComponent("last_run.log")
     }
 
     private var gameIcon: NSImage? {
