@@ -40,13 +40,14 @@ fi
 if [[ ${BB_SAVE_LOG:-} == 1 ]]; then
     logs=$data/logs
     mkdir -p "$logs"
-    printf -v stamp '%(%Y%m%d_%H%M%S)T' -1
+    stamp=$(date +%Y%m%d_%H%M%S)
     export BB_FRAME_STATS=1 BB_FRAME_LOG=${BB_FRAME_LOG:-$logs/$stamp.frames.csv}
     export BB_READBACK_LOG=${BB_READBACK_LOG:-$logs/$stamp.readbacks.csv}
     echo "Log: $logs/$stamp.log"
-    exec {log_fd}>"$logs/$stamp.log"
+    exec 9>"$logs/$stamp.log"
     # Allocate a descriptor instead of overwriting the inherited launch lock.
-    exec > >(while IFS= read -r line || [[ -n $line ]]; do printf '%s\n' "$line"; printf '%s\n' "$line" >&"$log_fd"; done) 2>&1
+    exec > >(while IFS= read -r line || [[ -n $line ]]; do printf '%s\n' "$line" >&9; done) 2>&1
+    exec 9>&-
 fi
 # Timings go to stderr so command-substitution protocols remain unchanged.
 startup_python() {
