@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 
 APP_NAME="Super Bandicoot Racer Remake"
 BUNDLE_ID="com.superbandicoot.racer"
-VERSION="1.0.5"
+VERSION="1.0.6"
 
 echo "Building (release)..."
 swift build -c release 2>&1 | tail -3
