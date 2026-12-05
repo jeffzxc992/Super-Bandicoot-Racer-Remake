@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 
 APP_NAME="Super Bandicoot Racer Remake"
 BUNDLE_ID="com.superbandicoot.racer"
-VERSION="1.0.1"
+VERSION="1.0.2"
 
 echo "Building (release)..."
 swift build -c release 2>&1 | tail -3
@@ -29,6 +29,40 @@ if [ -f "Resources/AppIcon.icns" ]; then
 elif [ -f "/tmp/AppIcon.icns" ]; then
     cp "/tmp/AppIcon.icns" "${APP_DIR}/Contents/Resources/AppIcon.icns"
 fi
+
+# --- Runtime auto-contenido (python3 + bash) para que el .app no dependa del port instalado ---
+RES_DIR="${APP_DIR}/Contents/Resources"
+mkdir -p "${RES_DIR}/runtime" "${RES_DIR}/bin"
+# Framework de Python (solo stdlib, sin site-packages/tests) — relocatable.
+PY_FW_SRC="/opt/homebrew/opt/python@3.15/Frameworks/Python.framework"
+if [ -d "${PY_FW_SRC}" ]; then
+    echo "Embedding Python runtime..."
+    rsync -a --exclude 'site-packages' --exclude 'test' --exclude 'tests' --exclude '__pycache__' \
+        "${PY_FW_SRC}" "${RES_DIR}/runtime/"
+    PY_BIN="${RES_DIR}/runtime/Python.framework/Versions/3.15/bin/python3.15"
+    if [ -f "${PY_BIN}" ]; then
+        install_name_tool -change \
+            "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Python" \
+            "@rpath/Python" "${PY_BIN}" 2>/dev/null || true
+        install_name_tool -delete_rpath "@executable_path/../../" "${PY_BIN}" 2>/dev/null || true
+        install_name_tool -add_rpath "@executable_path/.." "${PY_BIN}" 2>/dev/null || true
+        codesign --force --sign - "${PY_BIN}" 2>/dev/null || true
+    fi
+else
+    echo "WARNING: no se encontró ${PY_FW_SRC}; el .app dependerá de python3 del sistema." >&2
+fi
+# Wrappers que usan el runtime interno.
+cat > "${RES_DIR}/bin/python3" <<'EOF'
+#!/bin/sh
+DIR="$(cd "$(dirname "$0")" && pwd)"
+exec "$DIR/../runtime/Python.framework/Versions/3.15/bin/python3.15" "$@"
+EOF
+cat > "${RES_DIR}/bin/bash" <<'EOF'
+#!/bin/sh
+if [ -x /opt/homebrew/bin/bash ]; then exec /opt/homebrew/bin/bash "$@"; fi
+exec /bin/bash "$@"
+EOF
+chmod +x "${RES_DIR}/bin/python3" "${RES_DIR}/bin/bash"
 
 # Info.plist
 cat > "${APP_DIR}/Contents/Info.plist" <<EOF

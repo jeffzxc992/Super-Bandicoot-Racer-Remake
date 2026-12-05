@@ -207,9 +207,26 @@ final class GameLauncher: ObservableObject {
         env["BB_GAME_DIR"] = settings.gameDir
         if !settings.userDir.isEmpty { env["BB_USER_DIR"] = settings.userDir }
         env["BB_DATA_DIR"] = writableData.path
-        env["PATH"] = "/opt/homebrew/bin:" + (env["PATH"] ?? "")
-        env["BB_BASH"] = FileManager.default.fileExists(atPath: "/opt/homebrew/bin/bash")
-            ? "/opt/homebrew/bin/bash" : "/bin/bash"
+
+        // Runtime auto-contenido: usar el python3 y bash empaquetados en el bundle
+        // (Resources/bin), para que el .app funcione sin Python/Homebrew instalados.
+        let resourcesDir = exeURL
+            .deletingLastPathComponent()             // .../Contents/MacOS
+            .deletingLastPathComponent()             // .../Contents
+            .appendingPathComponent("Resources")
+        let bundledPython = resourcesDir.appendingPathComponent("bin/python3").path
+        let bundledBash = resourcesDir.appendingPathComponent("bin/bash").path
+        if FileManager.default.fileExists(atPath: bundledPython) {
+            env["PYTHON"] = bundledPython
+        }
+        if FileManager.default.fileExists(atPath: bundledBash) {
+            env["BB_BASH"] = bundledBash
+        } else {
+            env["BB_BASH"] = FileManager.default.fileExists(atPath: "/opt/homebrew/bin/bash")
+                ? "/opt/homebrew/bin/bash" : "/bin/bash"
+        }
+        // Asegurar que python3 del bundle tenga prioridad en el PATH.
+        env["PATH"] = resourcesDir.appendingPathComponent("bin").path + ":/opt/homebrew/bin:" + (env["PATH"] ?? "")
         if let root = dataRoot {
             env["BB_PATCHES_DIR"] = root.appendingPathComponent("patches").path
             let recipe = root.appendingPathComponent("shaders/recipe.zip").path
